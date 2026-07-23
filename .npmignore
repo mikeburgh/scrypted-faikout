@@ -1,0 +1,19 @@
+# The published package ships only the production bundle plus package metadata.
+.DS_Store
+node_modules/
+out/
+src/
+scripts/
+docs/plans/
+.github/
+.vscode/
+.worktrees/
+*.map
+*.tsbuildinfo
+dist/*
+!dist/plugin.zip
+CHANGELOG.md
+tsconfig.json
+tsconfig.scripts.json
+pnpm-lock.yaml
+pnpm-workspace.yaml

@@ -1,0 +1,13 @@
+.worktrees/
+.vscode/settings.json
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+*.tsbuildinfo
+
+# OS
+.DS_Store

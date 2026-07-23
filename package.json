@@ -1,0 +1,60 @@
+{
+   "name": "scrypted-faikout",
+   "version": "0.1.0",
+   "description": "Scrypted plugin for local Faikout air conditioner controllers, formerly Faikin",
+   "author": "Mike Burgh",
+   "license": "Apache-2.0",
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/mikeburgh/scrypted-faikout.git"
+   },
+   "homepage": "https://github.com/mikeburgh/scrypted-faikout#readme",
+   "bugs": "https://github.com/mikeburgh/scrypted-faikout/issues",
+   "keywords": [
+      "scrypted",
+      "faikout",
+      "faikin",
+      "air-conditioner",
+      "hvac",
+      "local-control"
+   ],
+   "packageManager": "pnpm@11.6.0",
+   "scripts": {
+      "scrypted-setup-project": "scrypted-setup-project",
+      "prescrypted-setup-project": "scrypted-package-json",
+      "build": "scrypted-webpack",
+      "preprepublishOnly": "scrypted-changelog",
+      "prepublishOnly": "scrypted-changelog && cross-env NODE_ENV=production scrypted-webpack && node -e \"require('node:fs').rmSync('CHANGELOG.md', { force: true })\"",
+      "prescrypted-vscode-launch": "scrypted-webpack",
+      "scrypted-vscode-launch": "scrypted-deploy-debug",
+      "scrypted-deploy-debug": "scrypted-deploy-debug",
+      "scrypted-debug": "scrypted-debug",
+      "scrypted-deploy": "scrypted-deploy",
+      "scrypted-changelog": "scrypted-changelog",
+      "scrypted-package-json": "scrypted-package-json",
+      "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.scripts.json",
+      "test": "tsx --test src/*.test.ts scripts/*.test.ts",
+      "read-status": "tsx scripts/read-status.ts"
+   },
+   "scrypted": {
+      "name": "Faikout",
+      "type": "DeviceProvider",
+      "interfaces": [
+         "DeviceProvider",
+         "Settings"
+      ],
+      "pluginId": "scrypted-faikout"
+   },
+   "dependencies": {
+      "ws": "^8.18.0"
+   },
+   "devDependencies": {
+      "@scrypted/sdk": "^0.5.59",
+      "@types/node": "^22.19.3",
+      "@types/ws": "^8.5.14",
+      "cross-env": "^7.0.3",
+      "terser-webpack-plugin": "^5.6.1",
+      "tsx": "^4.21.0",
+      "typescript": "^5.9.3"
+   }
+}
